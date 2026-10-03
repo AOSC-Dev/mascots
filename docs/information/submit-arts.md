@@ -13,7 +13,7 @@ title: 接收稿件
 
 在默认情况下，我方将会对包括原始项目在内的文件以 [CC BY-SA 4.0 International (如下图所示)](https://creativecommons.org/licenses/by-sa/4.0/legalcode.zh-hans) 协议对外发布，若对公开原始项目文件有担忧，与我方交涉后也可仅公开成品文件（此时[可以选择是否需要防止训练](#preventing-ai-training)），但请注意成品文件将依然按该协议对外发布。
 
-[![](/images/by-sa.webp)](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en)
+[![cc-by-sa](/images/by-sa.webp)](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en)
 
 ## 接受的项目文件 {#allowed-projects}
 
@@ -60,4 +60,4 @@ title: 接收稿件
 
 若希望防止作品被用于 AI 训练，可以在交稿期间向我们提出，**但请注意我们无法阻止爬虫采集，仅能影响采集结果。**
 
-我们将使用 [Glaze](https://glaze.cs.uchicago.edu) 或 [Nightshade](https://nightshade.cs.uchicago.edu) 对成品图片进行处理后再对外发布，理论上经过该方案处理后的图片可以影响训练结果，起到一定程度上的保护作用。但我们也无法保证相关的保护技术在后续能否被破解，敬请谅解。
+我们将使用 [Glaze](https://glaze.cs.uchicago.edu) 或 [Nightshade](https://nightshade.cs.uchicago.edu) 对成品图片进行处理后再对外发布，理论上经过该方案处理后的图片可以影响训练结果，起到一定程度上的保护作用。但需注意这本质上也是一种对抗技术，我们也无法确保相关的保护技术在后续不被破解，敬请谅解。
