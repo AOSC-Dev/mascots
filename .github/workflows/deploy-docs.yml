@@ -21,10 +21,11 @@ jobs:
         with:
           node-version: lts/*
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/setup@v3
         name: Setup pnpm
         with:
-          run_install: true
+          version: 12
+          install: true
 
       - name: Build document
         run: pnpm docs:build
