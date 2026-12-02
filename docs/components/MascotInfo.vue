@@ -1,7 +1,7 @@
 <template>
     <div class="mascot-page">
         <div class="mascot-avatar">
-            <Transition name="slide">
+            <Transition :name="direction === 'prev' ? 'slide-prev' : 'slide-next'">
                 <img :src="cards[currentIndex]" :key="cards[currentIndex]" />
             </Transition>
             <div v-if="cards.length > 1" class="avatar-nav">
@@ -12,7 +12,7 @@
                         :key="i"
                         class="dot"
                         :class="{ active: i === currentIndex }"
-                        @click="currentIndex = i"
+                        @click="goto(i)"
                     ></span>
                 </div>
                 <button class="nav-btn next" @click="next">›</button>
@@ -83,9 +83,17 @@ const props = defineProps({
 
 const activeTab = ref('intro')
 const currentIndex = ref(0)
+const direction = ref('next')
 const slots = useSlots()
 
+function goto(index) {
+    if (index === currentIndex.value) return
+    direction.value = index > currentIndex.value ? 'next' : 'prev'
+    currentIndex.value = index
+}
+
 function prev() {
+    direction.value = 'prev'
     currentIndex.value =
         currentIndex.value === 0
             ? props.cards.length - 1
@@ -93,6 +101,7 @@ function prev() {
 }
 
 function next() {
+    direction.value = 'next'
     currentIndex.value =
         currentIndex.value === props.cards.length - 1
             ? 0
@@ -128,17 +137,27 @@ function next() {
     height: auto;
 }
 
-.slide-enter-active,
-.slide-leave-active {
+.slide-next-enter-active,
+.slide-next-leave-active,
+.slide-prev-enter-active,
+.slide-prev-leave-active {
     transition: transform 0.3s ease;
 }
 
-.slide-enter-from {
+.slide-next-enter-from {
     transform: translateX(100%);
 }
 
-.slide-leave-to {
+.slide-next-leave-to {
     transform: translateX(-100%);
+}
+
+.slide-prev-enter-from {
+    transform: translateX(-100%);
+}
+
+.slide-prev-leave-to {
+    transform: translateX(100%);
 }
 
 .avatar-nav {
