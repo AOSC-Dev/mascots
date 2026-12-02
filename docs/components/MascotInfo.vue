@@ -181,13 +181,13 @@ function next() {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(0, 0, 0, 0.079);
     cursor: pointer;
     transition: background 0.2s;
 }
 
 .dot.active {
-    background: #fff;
+    background: #0000006a;
 }
 
 .mascot-panel {
