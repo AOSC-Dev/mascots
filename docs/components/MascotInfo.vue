@@ -34,6 +34,13 @@
                 >
                     {{ locale[1] }}
                 </button>
+                <button
+                    class="tab-button"
+                    :class="{ active: activeTab === 'story-touhoustyle' }"
+                    @click="activeTab = 'story-touhoustyle'"
+                >
+                    <s>{{ locale[2] }}</s>
+                </button>
             </div>
             <div class="tab-content">
                 <div v-show="activeTab === 'intro'" class="tab-intro">
@@ -42,7 +49,14 @@
                     </ul>
                 </div>
                 <div v-show="activeTab === 'story'" class="tab-story">
-                    <slot />
+                    <slot v-if="slots.story" name="story" />
+                    <slot v-else />
+                </div>
+                <div
+                    v-show="activeTab === 'story-touhoustyle'"
+                    class="tab-story"
+                >
+                    <slot name="story-touhoustyle" />
                 </div>
             </div>
         </div>
@@ -50,7 +64,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, useSlots } from 'vue'
 
 const props = defineProps({
     cards: {
@@ -69,6 +83,7 @@ const props = defineProps({
 
 const activeTab = ref('intro')
 const currentIndex = ref(0)
+const slots = useSlots()
 
 function prev() {
     currentIndex.value =
