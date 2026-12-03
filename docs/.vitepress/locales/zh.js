@@ -3,6 +3,7 @@ import { defineConfig } from 'vitepress'
 export const zh = defineConfig({
     lang: 'zh',
     title: '安安和同同',
+    titleTemplate:':title | 安同开源社区 (AOSC)',
     themeConfig: {
         nav: [
             { text: '首页', link: '/' },
