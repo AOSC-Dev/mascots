@@ -20,7 +20,9 @@ const images = [
   { src: 'anan-in-the-bushes', ext: 'jpg', caption: '灌木丛中的安安' },
   { src: 'a-corner-of-the-stadium', ext: 'jpg', caption: '体育场一角' },
   { src: 'watch-out-for-snakes-or-pythons', ext: 'jpg', caption: '小心蛇出没（或者是蟒蛇？）' },
-  { src: 'yue-ya-hu', ext: 'jpg', caption: '月雅湖' }
+  { src: 'yue-ya-hu', ext: 'jpg', caption: '月雅湖' },
+  { src: 'aosc-y15-blender', ext: 'avif', caption: 'AOSC 15 周年贺图 - cth451' },
+  { src: 'aosc-y15-neko', ext: 'png', caption: 'AOSC 15 周年贺图 - Neko205' }
 ]
 </script>
 
