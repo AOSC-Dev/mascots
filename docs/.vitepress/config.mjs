@@ -8,6 +8,7 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
+    cleanUrls: true,    // This option requires server support, and Netlify happens to support it.
     vite: {
         resolve: {
             alias: {
